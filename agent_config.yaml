@@ -1,0 +1,28 @@
+mcp_servers:
+  graphing:
+    args:
+    - run
+    - -i
+    - --rm
+    - mcp/graphing
+    command: docker
+    transport: stdio
+  tavily:
+    args:
+    - run
+    - -i
+    - --rm
+    - -e
+    - TAVILY_API_KEY=$TAVILY_API_KEY
+    - mcp/tavily
+    command: docker
+    transport: stdio
+model:
+  api_key: $OPENROUTER_API_KEY
+  name: qwen/qwen3.5-397b-a17b
+  temperature: 0.5
+  url: https://openrouter.ai/api/v1
+system_prompt: You are a helpful assistant
+tool_prompt_hints:
+  graphing: Output the final URL where the graph is wrapped in a display URL for markdown
+    like![graph](https://example.com/graph.png)
